@@ -1,0 +1,30 @@
+{
+  "id": "remoteWork",
+  "label": "Remote Work Manager",
+  "controller": "remoteWork",
+  "action": "index",
+  "icon": "remote/work/remote-work.svg",
+  "order": 60,
+  "roles": [
+    "ROLE_ADMIN",
+    "ROLE_CREATE_REMOTE_WORK"
+  ],
+  "menuItems": [
+    {
+      "label": "Jobs",
+      "action": "index",
+      "params": {
+        "tab": "jobs"
+      },
+      "order": 10
+    },
+    {
+      "label": "Results",
+      "action": "index",
+      "params": {
+        "tab": "results"
+      },
+      "order": 20
+    }
+  ]
+}
