@@ -96,7 +96,7 @@ class RemoteWorkController {
             WorkerScript script = scriptId == null ? null : WorkerScript.get(scriptId)
             if (!script?.enabled || script.jobType != 'CAD_REMOTE_JOB') throw new IllegalArgumentException('Choose an enabled CAD_REMOTE_JOB script')
             def upload = request.getFile('package')
-            if (!upload || upload.empty) throw new IllegalArgumentException('ZIP required')
+            if (!upload || upload.empty) throw new IllegalArgumentException('Input file required')
             long maxBytes = Long.parseLong(System.getenv('MAX_UPLOAD_SIZE') ?: '1073741824')
             if (upload.size > maxBytes) throw new IllegalArgumentException('Upload exceeds server limit')
             String description = (params.jobDescription ?: '').toString().trim()

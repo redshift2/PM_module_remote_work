@@ -51,9 +51,9 @@
 <label>Worker script <select name="scriptId" id="scriptId" onchange="loadScriptOptions()" required><g:each in="${scripts}" var="s"><option value="${s.id}">${s.name?.encodeAsHTML()} (${s.jobType?.encodeAsHTML()} / ${s.scriptVersion?.encodeAsHTML()})</option></g:each></select></label>
 <div id="scriptOptions"></div>
 <label>Job description <input type="text" name="jobDescription" maxlength="500" placeholder="Describe the purpose of this job" /></label>
-<div class="rw-dropzone" id="rwDropzone" role="button" tabindex="0" aria-label="Choose or drop a ZIP file">
-<strong>Drop your ZIP file here</strong><small>or click to browse your computer</small>
-<input type="file" id="rwPackage" name="package" accept=".zip,application/zip,application/x-zip-compressed" required aria-label="Input ZIP"/>
+<div class="rw-dropzone" id="rwDropzone" role="button" tabindex="0" aria-label="Choose or drop a file">
+<strong>Drop your file here</strong><small>or click to browse your computer (any file type)</small>
+<input type="file" id="rwPackage" name="package" required aria-label="Input file"/>
 <span class="rw-file-name" id="rwFileName" aria-live="polite">No file selected</span>
 <span class="rw-file-error" id="rwFileError" role="alert"></span>
 </div>
@@ -85,9 +85,9 @@ Clear inactive jobs</button></form><div class="rw-table"><table><thead><tr><th>I
  const validate=function(){
    const file=input.files && input.files[0];
    name.textContent=file ? file.name+' ('+(file.size/1048576).toFixed(2)+' MB)' : 'No file selected';
-   const valid=!file || /\.zip$/i.test(file.name);
-   error.textContent=valid?'':'Only ZIP files can be uploaded.';
-   input.setCustomValidity(valid?'':'Please select a ZIP file.');
+   const valid=!!file;
+   error.textContent=valid?'':'Please select an input file.';
+   input.setCustomValidity(valid?'':'Please select an input file.');
    return valid;
  };
  zone.addEventListener('click',function(e){if(e.target!==input)input.click();});
@@ -98,7 +98,7 @@ Clear inactive jobs</button></form><div class="rw-table"><table><thead><tr><th>I
  zone.addEventListener('drop',function(e){
    const files=e.dataTransfer && e.dataTransfer.files;
    if(!files||!files.length)return;
-   if(files.length!==1){error.textContent='Please drop one ZIP file at a time.';return;}
+   if(files.length!==1){error.textContent='Please drop one file at a time.';return;}
    try{input.files=files;}catch(ex){error.textContent='Your browser cannot accept this dropped file. Click to browse instead.';return;}
    validate();
  });
